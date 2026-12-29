@@ -1,0 +1,13 @@
+[build]
+  command = "npx --no-install next build --webpack"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The production Worker owns the D1 binding and OpenRouter secret.
+[[redirects]]
+  from = "/api/planner"
+  to = "https://studydeck-fk97.speckledape16384.chatgpt.site/api/planner"
+  status = 200
+  force = true

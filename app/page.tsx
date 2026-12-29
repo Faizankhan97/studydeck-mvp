@@ -9,7 +9,7 @@ async function call(body:any){
  if(!owner){owner=crypto.randomUUID();localStorage.setItem('planner',owner)}
  const r=await fetch('/api/planner',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,owner})})
  if(!r.headers.get('content-type')?.includes('json'))throw Error('Connection failed. Please retry.')
- const data=await r.json()
+ const data=await r.json() as {tasks:Task[];configured:boolean;answer:string;error?:string}
  if(!r.ok)throw Error(data.error)
  return data
 }
